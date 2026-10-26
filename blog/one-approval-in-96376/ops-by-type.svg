@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Holder approvals: 1 of 96,376 operations on Pi Testnet</title>
+  <desc id="d">Horizontal bar chart of the 96,376 successful operations on Pi Testnet between 16:33 UTC on 24 October and 16:33 UTC on 26 October 2026, by type. Payments: 39,240; Swaps (path payments): 16,593; Smart-contract calls: 10,713; Trustlines opened or changed: 9,092; New accounts: 8,617; Order-book offers: 8,027; Pool deposits: 2,421; Pool withdrawals: 1,060; Other: 608; Account signing rules set: 4; Holder approvals: 1. The single holder approval is highlighted.</desc>
+  <rect width="600" height="480" fill="#ffffff"/>
+  <text x="20" y="34" font-size="20" font-weight="700" fill="#1B2D5B">Holder approvals: 1 of 96,376 operations</text>
+  <text x="20" y="58" font-size="14" fill="#64748b">Successful operations on Pi Testnet by type, 24 to 26 October 2026 (48 hours)</text>
+  <text x="230" y="101" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Payments</text>
+  <rect x="240" y="89" width="290.0" height="17" rx="2" fill="#94a3b8"/>
+  <text x="538.0" y="102" font-size="14" font-weight="600" fill="#1B2D5B">39,240</text>
+  <text x="230" y="131" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Swaps (path payments)</text>
+  <rect x="240" y="119" width="122.6" height="17" rx="2" fill="#94a3b8"/>
+  <text x="370.6" y="132" font-size="14" font-weight="600" fill="#1B2D5B">16,593</text>
+  <text x="230" y="161" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Smart-contract calls</text>
+  <rect x="240" y="149" width="79.2" height="17" rx="2" fill="#94a3b8"/>
+  <text x="327.2" y="162" font-size="14" font-weight="600" fill="#1B2D5B">10,713</text>
+  <text x="230" y="191" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Trustlines opened or changed</text>
+  <rect x="240" y="179" width="67.2" height="17" rx="2" fill="#94a3b8"/>
+  <text x="315.2" y="192" font-size="14" font-weight="600" fill="#1B2D5B">9,092</text>
+  <text x="230" y="221" font-size="14" font-weight="500" fill="#334155" text-anchor="end">New accounts</text>
+  <rect x="240" y="209" width="63.7" height="17" rx="2" fill="#94a3b8"/>
+  <text x="311.7" y="222" font-size="14" font-weight="600" fill="#1B2D5B">8,617</text>
+  <text x="230" y="251" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Order-book offers</text>
+  <rect x="240" y="239" width="59.3" height="17" rx="2" fill="#94a3b8"/>
+  <text x="307.3" y="252" font-size="14" font-weight="600" fill="#1B2D5B">8,027</text>
+  <text x="230" y="281" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Pool deposits</text>
+  <rect x="240" y="269" width="17.9" height="17" rx="2" fill="#94a3b8"/>
+  <text x="265.9" y="282" font-size="14" font-weight="600" fill="#1B2D5B">2,421</text>
+  <text x="230" y="311" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Pool withdrawals</text>
+  <rect x="240" y="299" width="7.8" height="17" rx="2" fill="#94a3b8"/>
+  <text x="255.8" y="312" font-size="14" font-weight="600" fill="#1B2D5B">1,060</text>
+  <text x="230" y="341" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Other</text>
+  <rect x="240" y="329" width="4.5" height="17" rx="2" fill="#94a3b8"/>
+  <text x="252.5" y="342" font-size="14" font-weight="600" fill="#1B2D5B">608</text>
+  <text x="230" y="371" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Account signing rules set</text>
+  <rect x="240" y="359" width="2.5" height="17" rx="2" fill="#94a3b8"/>
+  <text x="250.5" y="372" font-size="14" font-weight="600" fill="#1B2D5B">4</text>
+  <text x="230" y="401" font-size="14" font-weight="700" fill="#1B2D5B" text-anchor="end">Holder approvals</text>
+  <rect x="240" y="389" width="2.5" height="17" rx="2" fill="#2BA4E0"/>
+  <text x="250.5" y="402" font-size="14" font-weight="700" fill="#2BA4E0">1</text>
+  <line x1="240" y1="82" x2="240" y2="416" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="13" fill="#64748b">
+    <text x="20" y="440">Source: Pi Testnet Horizon API, all successful operations,</text>
+    <text x="20" y="458">16:33 UTC 24 October to 16:33 UTC 26 October 2026</text>
+  </g>
+</svg>
