@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Two in three Pi Mainnet transactions failed</title>
+  <desc id="d">Horizontal bar chart of the 776,704 transactions on Pi Mainnet between 04:21 UTC on 29 October and 04:21 UTC on 31 October 2026, by outcome. Succeeded: 264,814. Failed because the claimable balance was already gone: 459,644. Failed because the claimable balance could not be claimed yet: 42,455. Failed for lack of funds: 9,289. Failed for other reasons: 502.</desc>
+  <rect width="600" height="330" fill="#ffffff"/>
+  <text x="20" y="34" font-size="20" font-weight="700" fill="#1B2D5B">Two in three Mainnet transactions failed</text>
+  <text x="20" y="58" font-size="14" fill="#64748b">Pi Mainnet transactions by outcome, 29 to 31 October 2026 (48 hours)</text>
+
+  <text x="230" y="103" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Succeeded</text>
+  <rect x="240" y="91" width="155.6" height="17" rx="2" fill="#1B2D5B"/>
+  <text x="403.6" y="104" font-size="14" font-weight="600" fill="#1B2D5B">264,814</text>
+
+  <text x="230" y="139" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Failed: balance already gone</text>
+  <rect x="240" y="127" width="270.0" height="17" rx="2" fill="#2BA4E0"/>
+  <text x="518.0" y="140" font-size="14" font-weight="600" fill="#1B2D5B">459,644</text>
+
+  <text x="230" y="175" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Failed: balance not yet open</text>
+  <rect x="240" y="163" width="24.9" height="17" rx="2" fill="#2BA4E0"/>
+  <text x="272.9" y="176" font-size="14" font-weight="600" fill="#1B2D5B">42,455</text>
+
+  <text x="230" y="211" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Failed: not enough funds</text>
+  <rect x="240" y="199" width="5.5" height="17" rx="2" fill="#94a3b8"/>
+  <text x="253.5" y="212" font-size="14" font-weight="600" fill="#1B2D5B">9,289</text>
+
+  <text x="230" y="247" font-size="14" font-weight="500" fill="#334155" text-anchor="end">Failed: other reasons</text>
+  <rect x="240" y="235" width="2" height="17" rx="1" fill="#94a3b8"/>
+  <text x="250" y="248" font-size="14" font-weight="600" fill="#1B2D5B">502</text>
+
+  <line x1="20" y1="282" x2="580" y2="282" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="20" y="296" width="12" height="12" rx="2" fill="#2BA4E0"/>
+  <text x="38" y="306" font-size="12" fill="#64748b">Failed claims on claimable balances: 98% of all failures</text>
+  <text x="580" y="324" font-size="11" fill="#94a3b8" text-anchor="end">Source: Pi Mainnet Horizon API, read 31 October 2026</text>
+</svg>
