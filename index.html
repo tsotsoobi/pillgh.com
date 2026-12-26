@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Pi Logistics Ltd. — Apt in Delivery | Freight Forwarding Ghana</title>
-<meta name="description" content="Pi Logistics Ltd. is a Ghana-registered freight forwarder handling sea, air, road, and rail logistics. Customs clearance, warehousing, and last-mile delivery from Tema Port to the world." />
-<meta name="keywords" content="freight forwarding Ghana, Tema port logistics, customs agent Accra, Pi Logistics, sea freight Ghana, air cargo Ghana" />
+<meta name="description" content="Pi Logistics Ltd. is a freight forwarding and logistics company registered in Ghana. We arrange transport by sea, air, road and rail, with help on documents, storage and delivery." />
+<meta name="keywords" content="freight forwarding Ghana, Tema port logistics, customs paperwork Accra, Pi Logistics, sea freight Ghana, air cargo Ghana" />
 <meta property="og:title" content="Pi Logistics Ltd. — Apt in Delivery" />
-<meta property="og:description" content="Ghana's licensed freight forwarder. Sea, air, road & rail logistics with precision." />
+<meta property="og:description" content="Freight forwarding and logistics, registered in Ghana. Transport arranged by sea, air, road and rail." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://pillgh.com" />
 <meta property="og:image" content="https://pillgh.com/og-image.png" />
@@ -353,40 +353,34 @@ function App() {
   const [submitError, setSubmitError] = useState(null);
 
   const services = [
-    { icon: Ship, title: 'Sea Freight Forwarding', desc: 'End-to-end ocean freight management — FCL, LCL, and project cargo through Tema and Takoradi ports.' },
-    { icon: Plane, title: 'Air Cargo Agency', desc: 'Time-critical air freight with full IATA-compliant documentation and customs clearance.' },
-    { icon: Truck, title: 'Road & Rail Transport', desc: 'Cross-border haulage across West Africa with route planning, tracking, and multimodal coordination.' },
-    { icon: FileText, title: 'Customs Brokerage', desc: 'Licensed customs agents handling declarations, duties, permits, and regulatory compliance.' },
-    { icon: Warehouse, title: 'Warehousing & Distribution', desc: 'Strategic storage, inventory management, and last-mile distribution networks.' },
-    { icon: Package, title: 'Cargo Handling', desc: 'Crating, uncrating, sampling, weighing, and protective handling for transit-ready freight.' },
-    { icon: Anchor, title: 'Ship & Aircraft Brokerage', desc: 'Space negotiation and brokerage for ocean carriers and air cargo operators.' },
-    { icon: Globe, title: 'Consignment Grouping', desc: 'Pickup, consolidation, and delivery of group and individual consignments.' },
+    { icon: Ship, title: 'Sea Freight Forwarding', desc: 'Ocean freight arranged for your imports and exports.' },
+    { icon: Plane, title: 'Air Cargo', desc: 'Air cargo arranged for you, with the waybill and transport documents.' },
+    { icon: Truck, title: 'Road & Rail Transport', desc: 'Transport by road and rail, planned and arranged around your cargo.' },
+    { icon: FileText, title: 'Customs Support', desc: 'Help with customs paperwork for goods coming in or going out.' },
+    { icon: Warehouse, title: 'Warehousing & Distribution', desc: 'Planning and support for storing your goods and getting them distributed.' },
+    { icon: Package, title: 'Cargo Handling', desc: 'Temporary crating to protect goods in transit, uncrating, sampling and weighing.' },
+    { icon: Anchor, title: 'Ship & Aircraft Brokerage', desc: 'Cargo space arranged on ships and aircraft.' },
+    { icon: Globe, title: 'Consignment Grouping', desc: 'Pickup, grouping and delivery of group and individual consignments.' },
   ];
 
   const stats = [
-    { value: '15+', label: 'Years in Logistics' },
-    { value: '40+', label: 'Countries Served' },
-    { value: '24/7', label: 'Operations Desk' },
-    { value: '100%', label: 'Licensed & Bonded' },
+    { value: '2023', label: 'Incorporated in Ghana' },
+    { value: '4', label: 'Modes: sea, air, road, rail' },
+    { value: 'Accra', label: 'Where we are based' },
   ];
 
-  const calculateQuote = () => {
-    const w = parseFloat(quoteData.weight);
-    if (!w || !quoteData.from || !quoteData.to) {
-      setQuoteResult({ error: 'Please fill all fields' });
+  // Builds a WhatsApp quote request. No prices are shown, because each one is quoted by hand.
+  const quoteReady = parseFloat(quoteData.weight) > 0 && quoteData.from.trim() && quoteData.to.trim();
+  const quoteLink = 'https://wa.me/233244785678?text=' + encodeURIComponent(
+    `Hello Pi Logistics, please quote for this shipment.\nMode: ${quoteData.mode}\nFrom: ${quoteData.from.trim()}\nTo: ${quoteData.to.trim()}\nWeight: ${quoteData.weight} kg`
+  );
+  const requestQuote = (e) => {
+    if (!quoteReady) {
+      e.preventDefault();
+      setQuoteResult({ error: 'Please fill in From, To and Weight.' });
       return;
     }
-    const rates = { sea: 2.5, air: 8.5, road: 1.8, rail: 1.2 };
-    const base = w * rates[quoteData.mode];
-    const fees = base * 0.18;
-    const total = base + fees + 50;
-    setQuoteResult({
-      base: base.toFixed(2),
-      fees: fees.toFixed(2),
-      handling: '50.00',
-      total: total.toFixed(2),
-      eta: quoteData.mode === 'air' ? '3-5 days' : quoteData.mode === 'sea' ? '21-35 days' : '5-10 days',
-    });
+    setQuoteResult(null);
   };
 
   const submitBooking = async () => {
@@ -490,7 +484,7 @@ function App() {
             <div className="lg:col-span-7 float-in">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 mb-6 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span className="text-xs font-semibold tracking-wide text-slate-700">LICENSED FREIGHT FORWARDER · GHANA</span>
+                <span className="text-xs font-semibold tracking-wide text-slate-700">REGISTERED IN GHANA · REG. CS008320123</span>
               </div>
 
               <h1 className="font-display font-bold text-5xl lg:text-7xl leading-[1.05] tracking-tight mb-6" style={{ color: '#1B2D5B' }}>
@@ -498,7 +492,7 @@ function App() {
               </h1>
 
               <p className="text-lg text-slate-600 max-w-xl mb-8 leading-relaxed">
-                From Tema Port to the world — Pi Logistics Ltd. handles sea, air, road, and rail freight with the precision of a registered, TIN-bonded forwarder. Apt in delivery, every consignment.
+                Pi Logistics Ltd. arranges freight by sea, air, road and rail for people and businesses in Ghana. Apt in delivery, every consignment.
               </p>
 
               <div className="flex flex-wrap gap-3 mb-10">
@@ -511,7 +505,7 @@ function App() {
                 </a>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-slate-200">
                 {stats.map((s, i) => (
                   <div key={i}>
                     <div className="font-display font-bold text-3xl" style={{ color: '#1B2D5B' }}>{s.value}</div>
@@ -527,37 +521,24 @@ function App() {
                   <Truck className="w-10 h-10 text-white" strokeWidth={1.8} />
                 </div>
 
-                <div className="text-xs tracking-[0.3em] text-slate-400 mb-2">SHIPMENT NO. PIL-2026-0847</div>
-                <div className="font-display font-bold text-2xl mb-6" style={{ color: '#1B2D5B' }}>Accra → Rotterdam</div>
+                <div className="font-display font-bold text-2xl mb-6 pr-14" style={{ color: '#1B2D5B' }}>How we arrange a shipment</div>
 
-                <div className="space-y-4">
+                <ol className="space-y-4">
                   {[
-                    { stage: 'Pickup confirmed', loc: 'Kutunse, Accra', done: true },
-                    { stage: 'Customs cleared', loc: 'Tema Port', done: true },
-                    { stage: 'Vessel loaded', loc: 'MSC Carrier', done: true },
-                    { stage: 'In transit', loc: 'Atlantic Ocean', done: false, active: true },
-                    { stage: 'Port of Rotterdam', loc: 'Estimated arrival', done: false },
+                    { stage: 'Tell us the load', loc: 'What it is, the weight, from where and to where' },
+                    { stage: 'Agree the plan and price', loc: 'Sea, air, road or rail, with the price in writing' },
+                    { stage: 'Get the documents ready', loc: 'Waybill, transport documents and customs paperwork' },
+                    { stage: 'Move the goods', loc: 'Pickup, transport and delivery' },
                   ].map((step, i) => (
-                    <div key={i} className="flex gap-3 items-start">
-                      <div className={`mt-1 w-3 h-3 rounded-full flex-shrink-0 ${step.done ? 'bg-emerald-500' : step.active ? 'bg-amber-400 animate-pulse' : 'bg-slate-200'}`}></div>
-                      <div className="flex-1 pb-2 border-b border-slate-100 last:border-0">
-                        <div className={`text-sm font-semibold ${step.done ? 'text-slate-900' : step.active ? 'text-amber-700' : 'text-slate-400'}`}>{step.stage}</div>
-                        <div className="text-xs text-slate-500">{step.loc}</div>
+                    <li key={i} className="flex gap-4 items-start">
+                      <div className="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-bold text-white" style={{ background: '#1B2D5B' }}>{i + 1}</div>
+                      <div className="flex-1 pb-3 border-b border-slate-100">
+                        <div className="text-sm font-semibold text-slate-900">{step.stage}</div>
+                        <div className="text-sm text-slate-500">{step.loc}</div>
                       </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
-
-                <div className="mt-6 pt-6 border-t border-slate-100 flex justify-between items-center">
-                  <div>
-                    <div className="text-xs text-slate-400">Mode</div>
-                    <div className="text-sm font-semibold flex items-center gap-1" style={{ color: '#1B2D5B' }}><Ship className="w-4 h-4" /> Sea Freight</div>
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-400">ETA</div>
-                    <div className="text-sm font-semibold" style={{ color: '#1B2D5B' }}>28 days</div>
-                  </div>
-                </div>
+                </ol>
               </div>
             </div>
           </div>
@@ -570,8 +551,8 @@ function App() {
           <div className="flex flex-wrap items-center justify-center lg:justify-between gap-6 text-sm text-slate-600">
             <div className="flex items-center gap-2"><Shield className="w-4 h-4" style={{ color: '#2BA4E0' }} /> Reg. CS008320123</div>
             <div className="flex items-center gap-2"><Check className="w-4 h-4" style={{ color: '#2BA4E0' }} /> TIN: C0062549871</div>
-            <div className="flex items-center gap-2"><Zap className="w-4 h-4" style={{ color: '#2BA4E0' }} /> Licensed Customs Agent</div>
-            <div className="flex items-center gap-2"><Globe className="w-4 h-4" style={{ color: '#2BA4E0' }} /> Multimodal Forwarder</div>
+            <div className="flex items-center gap-2"><Zap className="w-4 h-4" style={{ color: '#2BA4E0' }} /> Incorporated January 2023</div>
+            <div className="flex items-center gap-2"><Globe className="w-4 h-4" style={{ color: '#2BA4E0' }} /> Sea, air, road and rail</div>
           </div>
         </div>
       </section>
@@ -582,10 +563,10 @@ function App() {
           <div className="max-w-3xl mb-16">
             <div className="text-xs tracking-[0.3em] mb-4" style={{ color: '#2BA4E0' }}>WHAT WE DO</div>
             <h2 className="font-display font-bold text-4xl lg:text-6xl leading-tight mb-6" style={{ color: '#1B2D5B' }}>
-              A complete logistics partner — <em className="italic">not just a forwarder.</em>
+              Freight and logistics, <em className="italic">arranged for you.</em>
             </h2>
             <p className="text-lg text-slate-600 leading-relaxed">
-              From customs paperwork to last-mile delivery, every link in your supply chain is handled by a single, accountable team.
+              These are the services Pi Logistics Ltd. offers. Tell us what you need to move and we will say plainly what we can do.
             </p>
           </div>
 
@@ -628,19 +609,19 @@ function App() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div>
-              <div className="text-xs tracking-[0.3em] mb-4" style={{ color: '#2BA4E0' }}>INSTANT ESTIMATE</div>
+              <div className="text-xs tracking-[0.3em] mb-4" style={{ color: '#2BA4E0' }}>ASK FOR A QUOTE</div>
               <h2 className="font-display font-bold text-4xl lg:text-5xl leading-tight text-white mb-6">
-                Calculate your <em className="italic" style={{ color: '#2BA4E0' }}>freight cost</em> in seconds.
+                Get a price for <em className="italic" style={{ color: '#2BA4E0' }}>your shipment.</em>
               </h2>
               <p className="text-slate-300 leading-relaxed mb-8">
-                Get an indicative quote based on your shipment mode, weight, and route. Final pricing is confirmed by our team within 2 working hours.
+                Choose how you want to send it, then add the route and weight. We reply on WhatsApp with a price for your shipment.
               </p>
 
               <div className="space-y-3">
                 {[
-                  'Transparent base rates per kg',
-                  'All-in customs & handling estimate',
-                  'No-obligation, no signup required',
+                  'A price for your own route and load',
+                  'Ask us what the price includes',
+                  'No obligation and no sign-up',
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3 text-slate-300">
                     <Check className="w-5 h-5" style={{ color: '#2BA4E0' }} />
@@ -653,7 +634,7 @@ function App() {
             <div className="bg-white rounded-3xl p-8 shadow-2xl">
               <div className="flex items-center gap-2 mb-6">
                 <Calculator className="w-5 h-5" style={{ color: '#1B2D5B' }} />
-                <h3 className="font-display font-bold text-xl" style={{ color: '#1B2D5B' }}>Freight Calculator</h3>
+                <h3 className="font-display font-bold text-xl" style={{ color: '#1B2D5B' }}>Shipment details</h3>
               </div>
 
               <div className="mb-5">
@@ -697,23 +678,10 @@ function App() {
                   className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-[#2BA4E0] focus:outline-none text-sm" />
               </div>
 
-              <button onClick={calculateQuote} className="w-full py-4 rounded-xl text-white font-semibold transition-all hover:shadow-lg" style={{ background: '#1B2D5B' }}>
-                Calculate Estimate
-              </button>
+              <a href={quoteLink} onClick={requestQuote} target="_blank" rel="noreferrer" className="block text-center w-full py-4 rounded-xl text-white font-semibold transition-all hover:shadow-lg" style={{ background: '#1B2D5B' }}>
+                Ask for a quote on WhatsApp
+              </a>
 
-              {quoteResult && !quoteResult.error && (
-                <div className="mt-6 p-5 rounded-2xl" style={{ background: '#f0f9ff' }}>
-                  <div className="text-xs tracking-wide uppercase font-semibold mb-3" style={{ color: '#1B2D5B' }}>Your Estimate</div>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between"><span className="text-slate-600">Base freight</span><span className="font-semibold">GHS {quoteResult.base}</span></div>
-                    <div className="flex justify-between"><span className="text-slate-600">Customs & fees (18%)</span><span className="font-semibold">GHS {quoteResult.fees}</span></div>
-                    <div className="flex justify-between"><span className="text-slate-600">Handling</span><span className="font-semibold">GHS {quoteResult.handling}</span></div>
-                    <div className="flex justify-between pt-2 border-t border-slate-200"><span className="font-semibold" style={{ color: '#1B2D5B' }}>Total estimate</span><span className="font-bold text-lg" style={{ color: '#1B2D5B' }}>GHS {quoteResult.total}</span></div>
-                    <div className="flex justify-between"><span className="text-slate-600">Estimated transit</span><span className="font-semibold" style={{ color: '#2BA4E0' }}>{quoteResult.eta}</span></div>
-                  </div>
-                  <p className="text-xs text-slate-500 mt-3 italic">Indicative only. Confirmed quote sent within 2 hours.</p>
-                </div>
-              )}
               {quoteResult?.error && <div className="mt-4 text-sm text-red-600">{quoteResult.error}</div>}
             </div>
           </div>
@@ -726,10 +694,10 @@ function App() {
           <div className="text-center mb-12">
             <div className="text-xs tracking-[0.3em] mb-4" style={{ color: '#2BA4E0' }}>BOOK A CONSULTATION</div>
             <h2 className="font-display font-bold text-4xl lg:text-6xl leading-tight mb-6" style={{ color: '#1B2D5B' }}>
-              Speak with a <em className="italic">freight specialist.</em>
+              Talk to us about <em className="italic">your freight.</em>
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              Schedule a call or in-office meeting at our Kutunse, Accra office. We confirm within one business day.
+              Ask for a call or a meeting in Accra. We confirm the time by email.
             </p>
           </div>
 
@@ -740,7 +708,7 @@ function App() {
                   <CalendarCheck className="w-8 h-8 text-emerald-600" />
                 </div>
                 <h3 className="font-display font-bold text-2xl mb-2" style={{ color: '#1B2D5B' }}>Appointment requested!</h3>
-                <p className="text-slate-600">We've received your details and will confirm by email within one business day.</p>
+                <p className="text-slate-600">We've received your details and will confirm the time by email.</p>
               </div>
             ) : (
               <div className="grid md:grid-cols-2 gap-5">
@@ -808,10 +776,10 @@ function App() {
             <div>
               <div className="text-xs tracking-[0.3em] mb-4" style={{ color: '#2BA4E0' }}>ABOUT PI LOGISTICS</div>
               <h2 className="font-display font-bold text-4xl lg:text-5xl leading-tight mb-6" style={{ color: '#1B2D5B' }}>
-                Built on <em className="italic">precision,</em> trusted across borders.
+                Registered in Ghana, <em className="italic">based in Accra.</em>
               </h2>
               <div className="space-y-4 text-slate-600 leading-relaxed">
-                <p>Pi Logistics Ltd. is a Ghana-registered freight forwarding and logistics company headquartered in Kutunse, Accra. We coordinate cargo movement across sea, air, road, and rail — handling everything from customs declarations to last-mile delivery under one accountable team.</p>
+                <p>Pi Logistics Ltd. is a freight forwarding and logistics company, incorporated in Ghana in January 2023 and based in Kutunse, Accra. We arrange transport by sea, air, road and rail, and help with the documents, storage and delivery that go with it.</p>
                 <p>Whether you're a manufacturer importing raw materials, an exporter shipping black soap or shea butter, or a private client moving household goods, we apply the same standard: <em className="font-display italic" style={{ color: '#1B2D5B' }}>apt in delivery.</em></p>
               </div>
 
@@ -988,7 +956,7 @@ function App() {
                 We answer <em className="italic" style={{ color: '#2BA4E0' }}>every</em> enquiry.
               </h2>
               <p className="text-slate-300 leading-relaxed">
-                Reach our operations desk by phone, email, WhatsApp, or visit our Accra office.
+                Reach us by phone, email or WhatsApp. Meetings in Accra are by appointment.
               </p>
             </div>
 
@@ -996,8 +964,8 @@ function App() {
               {[
                 { icon: Phone, label: 'Telephone', lines: ['+233 24 478 5678', '+233 26 483 3954', '+233 24 437 8862'] },
                 { icon: Mail, label: 'Email', lines: ['info@pillgh.com'] },
-                { icon: MapPin, label: 'Office', lines: ['KJ 15 Koans Estate', 'Kutunse, Accra', 'GPS: GW-0191-8794'] },
-                { icon: MessageCircle, label: 'WhatsApp', lines: ['Chat with operations', 'Available 8am – 6pm GMT'] },
+                { icon: MapPin, label: 'Address', lines: ['KJ 15 Koans Estate', 'Kutunse, Accra', 'GPS: GW-0191-8794'] },
+                { icon: MessageCircle, label: 'WhatsApp', lines: ['+233 24 478 5678'] },
               ].map((c, i) => {
                 const I = c.icon;
                 return (
