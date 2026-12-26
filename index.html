@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pi Logistics Ltd. — Apt in Delivery | Freight Forwarding Ghana</title>
-<meta name="description" content="Pi Logistics Ltd. is a freight forwarding and logistics company registered in Ghana. We arrange transport by sea, air, road and rail, with help on documents, storage and delivery." />
-<meta name="keywords" content="freight forwarding Ghana, Tema port logistics, customs paperwork Accra, Pi Logistics, sea freight Ghana, air cargo Ghana" />
+<title>Pi Logistics Ltd. | Cold Truck Hire and Freight, Ghana</title>
+<meta name="description" content="Hire a cold truck in Accra and Tema through Pi Logistics Ltd., registered in Ghana. We also arrange freight by sea, air, road and rail." />
+<meta name="keywords" content="cold truck hire Accra, cold truck hire Tema, freight forwarding Ghana, Tema port logistics, customs paperwork Accra, Pi Logistics, sea freight Ghana, air cargo Ghana" />
 <meta property="og:title" content="Pi Logistics Ltd. — Apt in Delivery" />
-<meta property="og:description" content="Freight forwarding and logistics, registered in Ghana. Transport arranged by sea, air, road and rail." />
+<meta property="og:description" content="Cold truck hire in Accra and Tema, and freight by sea, air, road and rail." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://pillgh.com" />
 <meta property="og:image" content="https://pillgh.com/og-image.png" />
@@ -450,6 +450,7 @@ function App() {
           </a>
 
           <div className="hidden lg:flex items-center gap-8">
+            <a href="https://hirecoldtruck.pillgh.com/" className="text-sm font-semibold hover:underline" style={{ color: '#1B2D5B' }}>Cold trucks</a>
             {['Services', 'Quote', 'Book', 'About', 'Contact'].map(item => (
               <a key={item} href={`#${item.toLowerCase()}`} className="text-sm font-medium text-slate-700 hover:text-[#1B2D5B] transition-colors">{item}</a>
             ))}
@@ -466,6 +467,7 @@ function App() {
 
         {menuOpen && (
           <div className="lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3">
+            <a href="https://hirecoldtruck.pillgh.com/" className="block text-sm font-semibold py-2" style={{ color: '#1B2D5B' }}>Cold trucks</a>
             {['Services', 'Quote', 'Book', 'About', 'Contact'].map(item => (
               <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)} className="block text-sm font-medium text-slate-700 py-2">{item}</a>
             ))}
@@ -492,16 +494,16 @@ function App() {
               </h1>
 
               <p className="text-lg text-slate-600 max-w-xl mb-8 leading-relaxed">
-                Pi Logistics Ltd. arranges freight by sea, air, road and rail for people and businesses in Ghana. Apt in delivery, every consignment.
+                Pi Logistics Ltd. connects you with cold trucks in Accra and Tema, and arranges freight by sea, air, road and rail. Apt in delivery, every consignment.
               </p>
 
               <div className="flex flex-wrap gap-3 mb-10">
-                <a href="#quote" className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-white font-semibold transition-all hover:shadow-xl" style={{ background: '#1B2D5B' }}>
-                  Get a Freight Quote
+                <a href="https://hirecoldtruck.pillgh.com/" className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-white font-semibold transition-all hover:shadow-xl" style={{ background: '#1B2D5B' }}>
+                  <Truck className="w-5 h-5" /> Hire a cold truck
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
-                <a href="#book" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border-2 font-semibold transition-all hover:bg-slate-50" style={{ borderColor: '#1B2D5B', color: '#1B2D5B' }}>
-                  Book Appointment
+                <a href="#quote" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border-2 font-semibold transition-all hover:bg-slate-50" style={{ borderColor: '#1B2D5B', color: '#1B2D5B' }}>
+                  Get a freight quote
                 </a>
               </div>
 
@@ -570,6 +572,22 @@ function App() {
             </p>
           </div>
 
+          <a href="https://hirecoldtruck.pillgh.com/" className="mb-8 grid lg:grid-cols-12 gap-8 lg:items-center p-8 lg:p-12 rounded-3xl text-white transition-all hover:shadow-2xl group" style={{ background: 'linear-gradient(135deg, #0F1A33, #1B2D5B 60%, #1F6E9E)' }}>
+            <div className="lg:col-span-8">
+              <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-6">
+                <Truck className="w-8 h-8 text-[#1B2D5B]" strokeWidth={1.8} />
+              </div>
+              <h3 className="font-display font-bold text-3xl lg:text-4xl leading-tight mb-3">Cold truck hire in Accra and Tema</h3>
+              <p className="text-slate-200 leading-relaxed max-w-xl">Moving frozen chicken, fish, dairy, fresh produce or food for an event? Tell us the load once and we connect you with a cold truck operator, who gives you the price.</p>
+            </div>
+            <div className="lg:col-span-4 lg:text-right">
+              <span className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white font-semibold" style={{ color: '#1B2D5B' }}>
+                Request a cold truck <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </div>
+          </a>
+
+          <h3 className="font-display font-bold text-2xl mt-14 mb-6" style={{ color: '#1B2D5B' }}>Our other services</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 rounded-3xl overflow-hidden border border-slate-200">
             {services.map((s, i) => {
               const I = s.icon;
@@ -585,19 +603,6 @@ function App() {
               );
             })}
           </div>
-
-          <a href="https://hirecoldtruck.pillgh.com/" className="mt-8 flex flex-col sm:flex-row sm:items-center gap-5 p-8 rounded-3xl border border-slate-200 hover:bg-slate-50 transition-all group">
-            <div className="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #1B2D5B, #2BA4E0)' }}>
-              <Truck className="w-6 h-6 text-white" strokeWidth={1.8} />
-            </div>
-            <div className="flex-1">
-              <h3 className="font-display font-bold text-lg mb-1" style={{ color: '#1B2D5B' }}>Cold truck hire in Accra and Tema</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">Moving frozen or chilled goods? We connect you with a cold truck operator.</p>
-            </div>
-            <span className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: '#1B2D5B' }}>
-              Request a cold truck <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </span>
-          </a>
         </div>
       </section>
 
