@@ -14,19 +14,17 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@pillghana" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
 <style>
-  body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  .font-display { font-family: 'Fraunces', serif; font-optical-sizing: auto; }
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+  body { font-family: Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .font-display { font-family: Archivo, system-ui, sans-serif; font-stretch: 110%; }
   .grain { background-image: radial-gradient(circle at 1px 1px, rgba(27, 45, 91, 0.06) 1px, transparent 0); background-size: 24px 24px; }
   .nav-blur { backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); }
   html { scroll-behavior: smooth; }
-  .prose-pi h2 { font-family: 'Fraunces', serif; color: #1B2D5B; font-size: 1.4rem; font-weight: 700; margin-top: 2.75rem; margin-bottom: 0.85rem; }
+  .prose-pi h2 { font-family: Archivo, system-ui, sans-serif; font-stretch: 110%; color: #1B2D5B; font-size: 1.4rem; font-weight: 700; margin-top: 2.75rem; margin-bottom: 0.85rem; }
   .prose-pi h3 { color: #1B2D5B; font-size: 1.02rem; font-weight: 600; margin-top: 1.6rem; margin-bottom: 0.4rem; }
   .prose-pi p { color: #475569; line-height: 1.75; margin-bottom: 1rem; }
   .prose-pi ul { margin-bottom: 1rem; padding-left: 1.15rem; }
